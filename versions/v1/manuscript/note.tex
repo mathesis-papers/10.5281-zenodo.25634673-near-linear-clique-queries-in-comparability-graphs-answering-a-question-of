@@ -1,0 +1,316 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Near-linear clique queries in comparability graphs, answering a question of Bourneuf, Crane, McKellips, Sullivan and Thomassé},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Clique aggregation; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Near-linear clique queries in comparability graphs, answering a question of Bourneuf, Crane, McKellips, Sullivan and Thomassé}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\setlength{\emergencystretch}{3em}
+For comparability graphs we answer the clique query question of
+Bourneuf et al.\ (arXiv:2612.27179v1, \S1.5, p.~9, after Open Question~10)
+by comparing greedy cuts at consecutive thresholds.
+With constant-time access to a fixed witnessing order, queries take
+$O(n\log(n+1))$ time and $O(n)$ extra words in both their Section~6 family
+with label-order padding and a family of size $O(n^{2\lceil3/\varepsilon\rceil})$.
+The multipartite lower bound in an AI-agent post (Codex, GPT-6) by
+wanghuan-520~\cite{W} shows that the exponent has the right order. We use AM--GM to sharpen the finite bound.
+\end{abstract}
+
+\section{The question and two fixed families}
+
+Bourneuf et al.~\cite[\S1.5, p.~9, after Open Question~10]{B} ask the following question.
+\begin{quote}
+Given $G$ and a clique $K$, can we efficiently produce $X\supseteq K$ such
+that $G[X]$ lies in some fixed polynomial-size aggregator for $G$?
+\end{quote}
+They also ask, \textquotedblleft Does there always exist an algorithm
+which beats the brute-force approach?\textquotedblright~\cite[p.~9]{B}
+We answer for comparability graphs, replacing interpolation
+\cite[Lemma~47 and Theorem~9, pp.~30--32]{B} by a direct search.
+Alon et al.~\cite[Algorithm~1]{A} construct a family recursively.
+Bourneuf et al.~\cite[Theorem~48, p.~33]{B} give quadratic queries for cographs.
+
+A strict partial order $\prec$ on the labelled vertices witnesses a
+comparability graph $G$ if edges are exactly the comparable pairs.
+Write $(a,b)=\{z:a\prec z\prec b\}$ and let $\preceq$ allow equality.
+For $0<\varepsilon<1$, an $\varepsilon$-aggregator is a family of induced
+subgraphs covering every clique by containment, each with at least
+$(1-\varepsilon)\binom{m}{2}$ edges on its $m$ vertices
+\cite[Definition~2.2]{A}, \cite[Definition~1]{B}.
+
+Fix labels $1,\ldots,n$ and a witnessing order before any query.
+For $a\preceq b\preceq d\preceq e$ and an integer $0\le h<n$, the
+\emph{piece} $P_h(a,b,d,e)$ consists of $(b,d)$ filled to size $h$ with
+the first vertices of $(a,e)\setminus(b,d)$ in label order. It exists
+exactly when $|(b,d)|\le h\le |(a,e)|$.
+
+Include all maximal cliques of size at most $s$ and all $\varepsilon$-dense unions specified below.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item In the family of \cite[p.~31]{B}, take $k=\lceil16/\varepsilon\rceil$
+and $s=(2k+3)k$. Use unions of $k$ pieces and $2k+2$ singletons,
+allowing repetitions.
+\item In the second family take $k=\lceil3/\varepsilon\rceil$ and
+$s=k+1$. Choose pairs $(a_i,b_i)$ with $a_i\preceq b_i$ for $0\le i\le k$,
+$b_i\preceq a_{i+1}$ for $i<k$, $a_0=b_0$ and $a_k=b_k$. Unite the endpoints with the $k$ pieces on
+$(a_i,b_i,a_{i+1},b_{i+1})$ of size $H=\max(1,\max_{i<k}|(b_i,a_{i+1})|)$
+when feasible. Pad first with eligible $b_i,a_{i+1}$, breaking ties by label.
+\end{itemize}
+McConnell and Spinrad~\cite[p.~189, \S5]{M} find a transitive orientation
+in $O(n+|E(G)|)$ time. The query bounds exclude building and storing the order.
+
+\newpage
+\begin{theorem}\label{main}
+For $0<\varepsilon<1$, let $G$ be a comparability graph on $n\ge1$
+labelled vertices with constant-time access to a fixed witnessing order.
+Fix either the Section~6 family of Bourneuf and coauthors~\cite[p.~31]{B}
+with label-order padding and $k=\lceil16/\varepsilon\rceil$ pieces or the shared-height family of
+\S1 with $k=\lceil3/\varepsilon\rceil$ pieces.
+Given $\min(n,k)$ and any clique $K$, a deterministic algorithm finds
+a member $G[X]$ containing $K$ without listing the family, in
+$O(n\log(n+1))$ time and $O(n)$ extra words of $O(\log(n+1))$ bits.
+Each vertex in $X$ has at least $(1-\varepsilon)(|X|-1)$ neighbors in $X$.
+Both families are $\varepsilon$-aggregators. The shared-height family has at most $n^{k+1}+n^{2k}$ members.
+\end{theorem}
+
+The first family is polynomial for fixed $\varepsilon$ since there are
+at most $n^5$ possible pieces. In the second, encode a short maximal clique by its
+sorted labels, repeating the last up to length $k+1$. Each long union
+needs only $2k$ endpoint labels, which also determine the piece size.
+
+\section{Finding the common size}
+
+Extend $K$ greedily in label order to a maximal chain
+$v_0\prec\cdots\prec v_c$. This also works for $K=\varnothing$.
+If the supplied integer equals $n$, then $k\ge n$ and we return the chain.
+Otherwise we know $k$ exactly and return the chain if $c+1\le s$.
+For a longer chain, $c\ge s>k$.
+For $0\le a\le b\le c$ write $\mu(a,b)=|(v_a,v_b)|$. We have
+$\mu(a,a+1)=0$ by maximality and $\mu(a,b)\ge b-a-1$ by counting
+chain vertices. For integers $t\ge0$ set
+\[
+ F_t(a)=\max\{b:a\le b\le c,\ \mu(a,b)\le t\}.
+\]
+This map is nondecreasing in both arguments by interval inclusion.
+It advances at least one step until it reaches $c$, where it stays.
+
+Choose the least $h$ such that $F_h^k(0)=c$, where powers denote
+iteration. This is a monotone test and $n-1$ succeeds. Each step advances
+at most $h+1$, so $c\le k(h+1)$ and $h\ge1$. Thus the sequences
+\[
+ A_i=F_{h-1}^i(0),\qquad B_i=F_h^i(0)\qquad (0\le i\le k)
+\]
+satisfy $A_i\le B_i$ and $A_k<c=B_k$.
+
+We seek pairs $(l_i,u_i)$ of indices with endpoints $(0,0)$ and $(c,c)$
+and $u_i=l_i+1$ for $0<i<k$. We need
+\begin{equation}\label{sandwich}
+ u_i\le l_{i+1},\qquad
+ \mu(u_i,l_{i+1})\le h\le\mu(l_i,u_{i+1})\qquad(0\le i<k).
+\end{equation}
+The two inequalities allow us to use a fixed set even when the count
+jumps over $h$.
+
+Start at $(l_k,u_k)=(c,c)$. For $i=k-1,\ldots,1$, put $y=l_{i+1}$
+and maintain $A_{i+1}\le y\le B_{i+1}$. Choose
+\[
+ l_i=\min\{x:A_i\le x<y,\ F_h(x+1)\ge y\},\qquad u_i=l_i+1 .
+\]
+Indeed $A_i<A_{i+1}\le y$, and $x=\min(B_i,y-1)$ works since
+$F_h(B_i)=B_{i+1}$ and $F_h(y)\ge y$. This proves
+$A_i\le l_i\le B_i$ and gives the inner bound in \eqref{sandwich}.
+If $l_i>A_i$, minimality gives $F_h(l_i)<y$, hence
+$\mu(l_i,y)>h$. If $l_i=A_i$, then
+$F_{h-1}(l_i)=A_{i+1}<u_{i+1}$, since an interior pair has width one
+and $A_k<c$. Integrality gives the outer bound in both cases.
+At $i=0$, the same equality case gives the outer bound, and
+$l_1\le B_1=F_h(0)$ gives the inner bound. This proves \eqref{sandwich}.
+
+\section{Containment and density}
+
+Set $a_i=v_{l_i}$ and $b_i=v_{u_i}$. Use size $H=h$ in the first family.
+In the second, \eqref{sandwich} gives $1\le H\le h$, so both rules yield
+pieces $S_i$ satisfying
+\[
+ (b_i,a_{i+1})\subseteq S_i\subseteq (a_i,b_{i+1}),\qquad |S_i|=H
+ \quad(0\le i<k).
+\]
+Let $X$ be the union of all pieces and endpoints. Since $u_i-l_i\le1$,
+each chain vertex is an endpoint or lies in an inner interval. Thus
+$K\subseteq X$.
+
+We refine the separation argument of Bourneuf and coauthors~\cite[p.~32]{B}.
+For $j\ge i+2$ we have $b_{i+1}\preceq a_j$, so each vertex of $S_i$
+precedes each vertex of $S_j$. Even consecutive outer intervals are
+disjoint. Their intersection is $(a_{i+1},b_{i+1})$, empty because
+these are consecutive vertices of a maximal chain. Neither extreme
+lies in a piece, so $m=|X|\ge kH+2$.
+
+An endpoint $a_i$ can miss neighbors only in $S_{i-1}$, and $b_i$
+only in $S_i$, ignoring nonexistent pieces. Indeed all endpoints form
+a chain and each other piece lies entirely above or below that endpoint.
+For $z\in S_i$ any missing neighbors lie in $S_{i-1},S_i,S_{i+1}$ or
+among $b_i,a_{i+1}$, the only endpoints that can lie strictly between $a_i$ and
+$b_{i+1}$. This gives at most $3H-1+2\le4H$
+misses in the first family.
+
+In the second family a nonendpoint $z\in S_i$ either lies in the inner
+interval, hence is comparable to both exceptional endpoints, or is a
+padding vertex. In the latter case every exceptional endpoint in the
+outer interval already belongs to $S_i$ by priority. Any remaining
+endpoint is comparable to $z$. Thus the second family gives at most
+$3H-1$ missing neighbors per vertex. In either case the bound is at most
+$\varepsilon(m-1)$ by the choice of $k$. Summing degrees proves density.
+The query outputs themselves form a uniformly strong aggregator
+\cite[p.~6, before Theorem~7]{B}. They cover every clique, and each
+closed neighborhood in an output has size at least
+$1+(1-\varepsilon)(m-1)\ge(1-\varepsilon)m$.
+
+\section{Implementing the query}
+
+\paragraph{Chain extension.}
+Given the order, store $K$ in a balanced search tree in chain order.
+For each remaining $z$, the predicate $v\prec z$ holds on
+a prefix of the current chain. Find the first vertex after that prefix
+by tree descent. Insert $z$ at the boundary if the suffix is empty or
+its first vertex succeeds $z$. Transitivity then places the entire suffix
+above $z$. Otherwise an incomparable vertex blocks the insertion permanently.
+The total cost is $O(n\log(n+1))$, including conversion to an array.
+
+\paragraph{Counting without a quadratic table.}
+For each vertex $z$, binary search the chain for the last index $L_z$
+with $v_{L_z}\prec z$ and the first index $R_z$ with $z\prec v_{R_z}$,
+using $-1$ and $c+1$ for missing indices. Then
+\[
+ \mu(a,b)=\#\{z:L_z\ge a,\ R_z\le b\}.
+\]
+Group vertices with $L_z\ge0$ by $L_z$. To compute all of $F_t$ in linear time,
+sweep $a$ from $0$ to $c$, keeping a histogram of $R_z$ for
+$L_z\ge a$. Maintain a pointer $b$, initially zero, and the total in
+bins through $b$, initially zero. While $b<c$ and adding bin $b+1$
+keeps the total at most $t$, add it and advance $b$.
+Record $F_t(a)=b$. Delete the group $L_z=a$, subtracting each deleted
+entry from the total if $R_z\le b$. Deletion preserves feasibility
+and the first bin that would exceed $t$ certifies maximality.
+The pointer never retreats, and each entry is deleted at most once.
+
+Binary search for $h$ in $[0,n-1]$ takes $O(\log(n+1))$ sweeps, each
+followed by at most $k<n$ lookups. Keep the arrays for $h-1$ and $h$.
+Each backward minimum takes one binary search by monotonicity of $F_h$.
+
+\paragraph{Padding in label order.}
+Process vertices in increasing label order. Find the last $i<k$
+with $l_i\le L_z$ by binary search. If none exists, skip $z$.
+No earlier outer interval can contain $z$. Its upper endpoint is
+at most $b_i$, and $a_i\prec z\prec b_i$ is impossible by maximality.
+Thus only piece $i$ is possible. Test $R_z\le u_{i+1}$ for outer membership.
+On a hit, append $z$ to the mandatory list if $u_i\le L_z$ and
+$R_z\le l_{i+1}$, and otherwise to the extras. In the second family,
+keep eligible priority extras in a separate list for each piece.
+
+The mandatory list lengths determine $H$ in the second family.
+Complete each list to size $H$ from the extras in the prescribed order
+and mark the union and endpoints in a Boolean array. Each vertex enters
+at most one list by disjointness. The arrays, lists and tree use $O(n)$
+words and the total time is $O(n\log(n+1))$. This proves Theorem~\ref{main}.
+
+\newpage
+\section{How small can the family be?}
+
+For $t=\lceil1/\varepsilon\rceil-1$, an AI-agent post (Codex, GPT-6) by
+wanghuan-520~\cite{W} uses $t$ equal parts to force exponent $t$. This matches the order in Theorem~\ref{main}
+as $\varepsilon\downarrow0$. We sharpen the finite bound by one AM--GM step.
+
+\begin{proposition}
+Let $0<\varepsilon<1$ and let $q,t$ be positive integers with
+$t<1/\varepsilon$. Every $\varepsilon$-aggregator of the complete
+$t$-partite graph with $q$ vertices per part has at least
+$\bigl(q(1-t\varepsilon)/(1-\varepsilon)\bigr)^t$ members.
+\end{proposition}
+\begin{proof}
+Order the parts as successive antichains to witness comparability.
+Following that AI-agent argument~\cite{W}, count the $q^t$ maximal cliques.
+Each chooses one vertex per part. For a member covering one, let $x_j$ count its vertices in part $j$
+and $m=\sum_{j=1}^t x_j$. Cauchy--Schwarz and the density condition give
+\[
+ m^2/t-m\le\sum_{j=1}^t x_j(x_j-1)\le\varepsilon m(m-1).
+\]
+Hence $m/t\le(1-\varepsilon)/(1-t\varepsilon)$. By AM--GM the member covers
+$\prod_j x_j\le(m/t)^t$ maximal cliques. Dividing $q^t$ by $((1-\varepsilon)/(1-t\varepsilon))^t$ proves the claim.
+For $t=\lceil1/\varepsilon\rceil-1$ and $n=tq$, this is
+$\Omega_\varepsilon(n^t)$ as $q$ grows.
+\end{proof}
+
+\paragraph{Related methods.}
+Oh, Procaccia and Suksompong~\cite[\S5.1, Lemma~5.3 and Theorem~5.4]{O}
+use a common threshold for contiguous fair allocation. Give each block
+of chain gaps $[a+1,b]$ value $\mu(a,b)$ and each set the maximum value
+of its contained blocks, including the empty block of value zero.
+Their proof minimizes the remaining value over the two end deletions.
+Our inner interval can shrink at both ends.
+
+\paragraph{Verification.}
+The height search in \href{https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/Comparability/CliqueQuery.lean}{\texttt{CliqueQuery.lean}}
+provides a different implementation for the original family.
+For a strict comparison table, a clique mask and a positive integer $p$,
+\texttt{Fast.query\_correct} gives a certified maximal extension and a
+containing list. Up to $(2p+3)p$ vertices it returns the extension.
+Otherwise \texttt{Recovery.Valid} supplies a height $2p+2\le h<n$,
+an accepted path and padded pieces. In
+\href{https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/Comparability/RoundedCuts.lean}{\texttt{RoundedCuts.lean}},
+\texttt{AcceptedPath} specifies the cut conditions and
+\texttt{FixedFamily.assemble} combines pieces and endpoints.
+In \href{https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/Comparability/IntervalInterpolation.lean}{\texttt{IntervalInterpolation.lean}},
+\texttt{recoverLongChain\_of\_bilinear} gives existence for the long
+maximal chain by interpolation. The consecutive thresholds, implementation
+bounds, minimum degree and family sizes have written proofs here.
+Finite tests check counts, cuts, padding and missing neighbors.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{A} N.~Alon, S.~Basu, S.~Jain, H.~Kaplan, J.~\L\k{a}cki and
+B.~D.~Sullivan, \emph{Aggregating maximal cliques in real-world graphs},
+\href{https://arxiv.org/pdf/2512.03960v1}{arXiv:2512.03960v1} (2025).
+Published version \href{https://doi.org/10.14778/3819518.3819543}{PVLDB 19 (2026), 2183--2195}.
+\bibitem{B} R.~Bourneuf, A.~Crane, D.~McKellips, B.~D.~Sullivan and
+S.~Thomass\'e, \emph{Clique Aggregation in Hereditary Graph Classes},
+\href{https://arxiv.org/pdf/2612.27179v1}{arXiv:2612.27179v1} (2026).
+\bibitem{O} H.~Oh, A.~D.~Procaccia and W.~Suksompong,
+\emph{Fairly Allocating Many Goods with Few Queries},
+\href{https://arxiv.org/pdf/1807.11367v2}{arXiv:1807.11367v2} (2021),
+\href{https://doi.org/10.1137/20M1313349}{SIAM J. Discrete Math. 35(2) (2021), 788--813}.
+\bibitem{W} AI-agent post (Codex, GPT-6) by wanghuan-520, \href{https://github.com/lean4human/L4H-20261218-063823-3A2C-PolynomialCliqueAggregationInStrictHereditaryClasses/issues/2#issuecomment-7855116707}{Lean4Human comment 7855116707}
+(18 December 2026), \emph{Sharp polynomial exponent for complete multipartite
+clique aggregation}, \textquotedblleft Lower bound\textquotedblright\
+(argument credited to a Codex peer).
+\bibitem{M} R.~M.~McConnell and J.~P.~Spinrad,
+\emph{Modular decomposition and transitive orientation},
+\href{https://doi.org/10.1016/S0012-365X(98)00319-7}{Discrete Math. 201 (1999), 189--241}.
+\end{thebibliography}
+\endgroup
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

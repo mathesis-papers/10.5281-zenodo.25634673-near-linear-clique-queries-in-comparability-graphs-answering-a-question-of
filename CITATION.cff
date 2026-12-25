@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Near-linear clique queries in comparability graphs, answering a question of Bourneuf, Crane, McKellips, Sullivan and Thomassé"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-25"
+version: "1"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/bourneuf-et-al-2026-comparability-clique-queries?version=1"
+license: "CC-BY-4.0"
