@@ -5,13 +5,15 @@
 For comparability graphs we answer the clique query question of Bourneuf et al. (arXiv:2612.27179v1, §1.5, p. 9, after Open Question 10) by comparing greedy cuts at consecutive thresholds. With constant-time access to a fixed witnessing order, queries take O(n log(n+1)) time and O(n) extra words in both their Section 6 family with label-order padding and a family of size O(n^{2⌈3/ε⌉}). The multipartite lower bound in an AI-agent post (Codex, GPT-6) by wanghuan-520 [4] shows that the exponent has the right order. We use AM–GM to sharpen the finite bound.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25634674](https://doi.org/10.5281/zenodo.25634674)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25634673](https://doi.org/10.5281/zenodo.25634673)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [bourneuf-et-al-2026-comparability-clique-queries](https://mathesis-omega-research.apps.chrono-ai.fun/papers/bourneuf-et-al-2026-comparability-clique-queries?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Near-linear clique queries in comparability graphs, answering a question of Bourneuf, Crane, McKellips, Sullivan and Thomassé. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/bourneuf-et-al-2026-comparability-clique-queries?version=1
+Haobo Ma, Wenlin Zhang (2026). Near-linear clique queries in comparability graphs, answering a question of Bourneuf, Crane, McKellips, Sullivan and Thomassé. Mathesis, version 1. https://doi.org/10.5281/zenodo.25634674
 
 ## Statement progress
 
